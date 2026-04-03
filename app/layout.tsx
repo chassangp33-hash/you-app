@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { Nunito } from 'next/font/google';
 import './globals.css';
-import Header from '@/components/Header';
-import MobileNav from '@/components/MobileNav';
+import Header from '@/components/layout/Header';
+import BottomNav from '@/components/layout/BottomNav';
 
 const nunito = Nunito({
   subsets: ['latin'],
@@ -27,7 +27,7 @@ export default function RootLayout({
         <main className="pt-16 pb-20 md:pb-0">
           {children}
         </main>
-        <MobileNav />
+        <BottomNav />
       </body>
     </html>
   );

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import { Sparkles, Target, Star, FileText } from 'lucide-react';
 import { getOnboarding } from '@/lib/storage';
 
 export default function HomePage() {
@@ -23,7 +24,6 @@ export default function HomePage() {
         transition={{ duration: 0.7, ease: 'easeOut' }}
         className="flex flex-col items-center gap-6 max-w-xl"
       >
-        {/* Logo géant */}
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -35,7 +35,6 @@ export default function HomePage() {
           </span>
         </motion.div>
 
-        {/* Slogan */}
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -45,7 +44,6 @@ export default function HomePage() {
           Trouve ton élan. Trace ta route.
         </motion.h1>
 
-        {/* Sous-titre */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -55,7 +53,6 @@ export default function HomePage() {
           L&apos;app qui t&apos;aide à te connaître pour mieux t&apos;orienter.
         </motion.p>
 
-        {/* CTA */}
         {mounted && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -64,9 +61,10 @@ export default function HomePage() {
             className="flex flex-col sm:flex-row gap-4 items-center"
           >
             <Link
-              href={onboardingDone ? '/profil' : '/onboarding'}
-              className="bg-gradient-to-r from-coral to-mandarine text-white font-bold rounded-full px-8 py-4 text-base shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-200"
+              href={onboardingDone ? '/dashboard' : '/onboarding'}
+              className="flex items-center gap-2 bg-gradient-to-r from-yoou-rose to-mandarine text-white font-bold rounded-full px-8 py-4 text-base shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-200"
             >
+              <Sparkles size={20} strokeWidth={1.5} />
               {onboardingDone ? 'Reprendre mon parcours' : 'Commencer mon parcours'}
             </Link>
             {onboardingDone && (
@@ -80,7 +78,6 @@ export default function HomePage() {
           </motion.div>
         )}
 
-        {/* Features résumé */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -88,15 +85,15 @@ export default function HomePage() {
           className="grid grid-cols-3 gap-4 mt-6 w-full"
         >
           {[
-            { emoji: '🎯', label: 'Découvre ton profil' },
-            { emoji: '✨', label: 'Identifie tes forces' },
-            { emoji: '📄', label: 'Crée ton CV' },
-          ].map(({ emoji, label }) => (
+            { icon: <Target size={24} strokeWidth={1.5} className="text-yoou-rose" />, label: 'Découvre ton profil' },
+            { icon: <Star size={24} strokeWidth={1.5} className="text-mandarine" />, label: 'Identifie tes forces' },
+            { icon: <FileText size={24} strokeWidth={1.5} className="text-coral" />, label: 'Crée ton CV' },
+          ].map(({ icon, label }) => (
             <div
               key={label}
               className="flex flex-col items-center gap-2 bg-white/60 rounded-2xl p-3"
             >
-              <span className="text-2xl">{emoji}</span>
+              {icon}
               <span className="text-xs font-semibold text-nuit/70">{label}</span>
             </div>
           ))}

@@ -156,7 +156,7 @@ export default function ProfilPage() {
         >
           <h2 className="text-sm font-bold text-white/70 uppercase tracking-widest mb-3">Ta prochaine étape</h2>
           <p className="font-semibold text-base mb-4 leading-relaxed">
-            {profile.prochaineEtape}
+            Construis ton CV en t&apos;appuyant sur ton profil — tes soft skills sont déjà prêts à être intégrés.
           </p>
           <Link
             href="/cv"
